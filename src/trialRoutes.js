@@ -11,5 +11,6 @@ export function resolvePage(hash) {
   if (path === TRIAL_ROUTES.blocks) return 'knitting-blocks'
   if (path === TRIAL_ROUTES.code) return 'programming-knots'
   if (path === '#/sketchmind') return 'sketchmind'
+  if (path === '#/supervision') return 'supervision'
   return 'home'
 }

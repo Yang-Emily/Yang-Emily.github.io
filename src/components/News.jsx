@@ -111,6 +111,19 @@ const News = () => {
               </span>
               <p className="text-xs text-gray-700 leading-relaxed font-medium">
                 {item.description}
+                {item.link && (
+                  <>
+                    {' '}
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:text-blue-700 underline underline-offset-2"
+                    >
+                      {item.link.label}
+                    </a>
+                  </>
+                )}
               </p>
             </div>
           </div>

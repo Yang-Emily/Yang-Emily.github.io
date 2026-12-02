@@ -12,6 +12,7 @@ const Navigation = ({ activeSection, currentPage = 'home' }) => {
     : [
       { id: 'home', label: 'Home' },
       { id: 'publications', label: 'Publications' },
+      { id: 'supervision', label: 'Supervision' },
     ]
 
   const allNavItems = [
@@ -20,6 +21,11 @@ const Navigation = ({ activeSection, currentPage = 'home' }) => {
   ]
 
   const scrollToSection = (id) => {
+    if (id === 'supervision') {
+      window.location.hash = '#/supervision'
+      setIsOpen(false)
+      return
+    }
     if (currentPage !== 'home') {
       if (id === 'trial') {
         window.location.hash = '#/trial'

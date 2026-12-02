@@ -3,6 +3,7 @@ import Navigation from './components/Navigation'
 import Hero from './components/Hero'
 import News from './components/News'
 import Publications from './components/Publications'
+import Supervision from './components/Supervision'
 import FireworksCursor from './components/FireworksCursor'
 import TrialPage from './components/TrialPage'
 import { resolvePage } from './trialRoutes'
@@ -76,6 +77,10 @@ function App() {
         <TrialPage demo={currentPage === 'knitting-blocks' ? 'blocks' : currentPage === 'weave-camellia' ? 'weave' : currentPage === 'programming-knots' ? 'code' : null} />
       ) : currentPage === 'sketchmind' ? (
         <SketchMindPost />
+      ) : currentPage === 'supervision' ? (
+        <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16 min-h-[calc(100vh-69px)]">
+          <Supervision />
+        </main>
       ) : (
         <main>
           <div id="home">
@@ -92,8 +97,10 @@ function App() {
                 </div>
 
                 {/* 右侧：Publications */}
-                <div id="publications">
-                  <Publications />
+                <div>
+                  <div id="publications">
+                    <Publications />
+                  </div>
                 </div>
               </div>
             </div>

@@ -5,7 +5,7 @@ const Publications = () => {
     {
       title: 'SketchMind: Toward Executable Pen-Based Sketching for Constructing Sorting Algorithms',
       authors: ['Yang Wu', 'Clément Pit-Claudel', 'April Yi Wang'],
-      venue: 'UIST 2026',
+      venue: 'ACM Symposium on User Interface Software and Technology (UIST 2026)',
       venueLevel: 'CCF-A',
       year: '2026',
       tags: ['Pen-Based Interaction', 'Sketching', 'Executable Sketches', 'Education'],
@@ -14,12 +14,14 @@ const Publications = () => {
         paper: `${import.meta.env.BASE_URL}uist26_sketchmind.pdf`,
         doi: 'https://doi.org/10.1145/3830398.3830500',
         blog: '#/sketchmind',
+        slides: 'https://yang-emily.github.io/interactive-talk/sketchmind/#0/0',
+        talk: 'https://www.youtube.com/watch?v=ZLXPHtXDA5A',
       },
     },
     {
       title: 'StepMIND: A Visual Framework for Stepwise, Multimodal, and Bidirectional Explanations of AI-Generated Data Analysis Pipeline',
       authors: ['Yang Wu', 'Yao Wan', 'Mennatallah El-Assady', 'April Yi Wang'],
-      venue: 'IUI 2026',
+      venue: 'ACM International Conference on Intelligent User Interfaces (IUI 2026)',
       award: 'Best Paper Award',
       venueLevel: 'CCF-A',
       year: '2026',
@@ -34,7 +36,7 @@ const Publications = () => {
     {
       title: 'Can Large Language Models Serve as Evaluators for Code Summarization?',
       authors: ['Yang Wu', 'Yao Wan', 'Zhaoyang Chu', 'Wenting Zhao', 'Ye Liu', 'Hongyu Zhang', 'Xuanhua Shi', 'Hai Jin', 'Philip S. Yu'],
-      venue: 'TSE 2025',
+      venue: 'IEEE Transactions on Software Engineering (TSE 2025)',
       venueLevel: 'CCF-A',
       year: '2025',
       tags: ['LLM', 'Code Summarization', 'Evaluation'],
@@ -47,7 +49,7 @@ const Publications = () => {
     {
       title: 'Sign2Vis: Automated Data Visualization from Sign Language',
       authors: ['Yao Wan', 'Yang Wu', 'Zhen Li', 'Guobiao Zhang', 'Hongyu Zhang', 'Zhou Zhao', 'Hai Jin', 'April Wang'],
-      venue: 'ACL 2025',
+      venue: 'Findings of the Association for Computational Linguistics (ACL Findings 2025)',
       venueLevel: 'CCF-A',
       year: '2025',
       tags: ['Sign Language', 'Accessibility', 'Data Visualization', 'HCI'],
@@ -60,7 +62,7 @@ const Publications = () => {
     {
       title: 'Automated Data Visualization from Natural Language via Large Language Models: An Exploratory Study',
       authors: ['Yang Wu', 'Yao Wan', 'Hongyu Zhang', 'Yulei Sui', 'Wucai Wei', 'Wei Zhao', 'Guandong Xu', 'Hai Jin'],
-      venue: 'SIGMOD 2024',
+      venue: 'ACM SIGMOD International Conference on Management of Data (SIGMOD 2024)',
       venueLevel: 'CCF-A',
       year: '2024',
       tags: ['Data Visualization', 'NLP', 'LLM'],
@@ -73,7 +75,7 @@ const Publications = () => {
       {
       title: 'Graph Neural Networks for Vulnerability Detection: A Counterfactual Explanation',
       authors: ['Zhaoyang Chu', 'Yao Wan', 'Qian Li', 'Yang Wu', 'Hongyu Zhang', 'Yulei Sui', 'Guandong Xu', 'Hai Jin'],
-      venue: 'ISSTA 2024',
+      venue: 'ACM SIGSOFT International Symposium on Software Testing and Analysis (ISSTA 2024)',
       venueLevel: 'CCF-A',
       year: '2024',
       tags: ['Explainability', 'GNN', 'Security'],
@@ -189,6 +191,17 @@ const Publications = () => {
                       DOI
                     </a>
                   )}
+                  {['slides', 'talk'].map((type) => pub.links[type] && (
+                    <a
+                      key={type}
+                      href={pub.links[type]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-800"
+                    >
+                      {type === 'slides' ? 'Slides' : 'Talk'}
+                    </a>
+                  ))}
                   {pub.links.system && (
                     <a
                       href={pub.links.system}

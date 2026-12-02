@@ -14,7 +14,8 @@ import { tracked, trackWidget } from '../../analytics'
 import './sketchmind.css'
 
 const PAPER = `${import.meta.env.BASE_URL}uist26_sketchmind.pdf`
-const TALK = 'https://yang-emily.github.io/interactive-talk/sketchmind/'
+const SLIDES = 'https://yang-emily.github.io/interactive-talk/sketchmind/#0/0'
+const TALK = 'https://www.youtube.com/watch?v=ZLXPHtXDA5A'
 const TOOL_URL = 'https://sketchmind.peachhub-cntr1.inf.ethz.ch'
 
 const BIBTEX = String.raw`@inproceedings{10.1145/3830398.3830500,
@@ -80,6 +81,10 @@ export default function SketchMindPost() {
           <a href={PAPER} target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 10 .5 4 4-.5 13-14 .5L5 3Zm10 .5-.5 5L19 8M8 11l7 .3M8 15l7-.2" /></svg>
             Paper
+          </a>
+          <a href={SLIDES} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v14H3V3Zm9 14v4m-5 0 5-4 5 4M7 7h10M7 11h6" /></svg>
+            Slides
           </a>
           <a href={TALK} target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 4 18 .4-.5 13-8-.2-5 4 .6-4-5-.3L3 4Z" /><path d="m10 8 .2 6 5-3-5.2-3Z" /></svg>
