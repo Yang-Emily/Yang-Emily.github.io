@@ -7,7 +7,7 @@ const theses = [
   },
   {
     semester: 'Spring 2026',
-    student: 'Zenne',
+    student: 'Zenne Reijmer',
     title: 'Improving the Usability and Expressiveness of SketchMind',
     dates: 'Jun – Sep 2026',
   },
