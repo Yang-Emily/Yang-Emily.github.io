@@ -1,4 +1,4 @@
-import { Award, ExternalLink } from 'lucide-react'
+import { ExternalLink, Trophy } from 'lucide-react'
 
 const Publications = () => {
   const publications = [
@@ -11,7 +11,7 @@ const Publications = () => {
       tags: ['Pen-Based Interaction', 'Sketching', 'Executable Sketches', 'Education'],
       thumbnail: 'uist26_sketchmind.png',
       links: {
-        paper: `${import.meta.env.BASE_URL}uist26_sketchmind.pdf`,
+        paper: 'https://dl.acm.org/doi/pdf/10.1145/3830398.3830500',
         doi: 'https://doi.org/10.1145/3830398.3830500',
         blog: '#/sketchmind',
         slides: 'https://yang-emily.github.io/interactive-talk/sketchmind/#0/0',
@@ -28,7 +28,7 @@ const Publications = () => {
       tags: ['LLM', 'Visualization', 'Multimodal', 'Explanations', 'Data Analysis Pipeline'],
       thumbnail: 'stepmind.jpg',
       links: {
-        paper: 'https://doi.org/10.1145/3742413.3789070',
+        paper: 'https://dl.acm.org/doi/pdf/10.1145/3742413.3789070',
         doi: 'https://doi.org/10.1145/3742413.3789070',
         system: 'https://stage.peachlab-cntr1.inf.ethz.ch/',
       },
@@ -42,8 +42,8 @@ const Publications = () => {
       tags: ['LLM', 'Code Summarization', 'Evaluation'],
       thumbnail: 'llm-eval.png',
       links: {
-        paper: 'https://ieeexplore.ieee.org/abstract/document/11129179',
-        doi: 'https://ieeexplore.ieee.org/abstract/document/11129179',
+        paper: 'https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11129179',
+        doi: 'https://doi.org/10.1109/TSE.2025.3595283',
       },
     },
     {
@@ -55,8 +55,8 @@ const Publications = () => {
       tags: ['Sign Language', 'Accessibility', 'Data Visualization', 'HCI'],
       thumbnail: 'sign2vis.png',
       links: {
-        paper: 'https://aclanthology.org/2025.findings-acl.918/',
-        doi: 'https://aclanthology.org/2025.findings-acl.918/',
+        paper: 'https://aclanthology.org/2025.findings-acl.918.pdf',
+        doi: 'https://doi.org/10.18653/v1/2025.findings-acl.918',
       },
     },
     {
@@ -68,8 +68,8 @@ const Publications = () => {
       tags: ['Data Visualization', 'NLP', 'LLM'],
       thumbnail: 'nl2vis.png',
       links: {
-        paper: 'https://dl.acm.org/doi/abs/10.1145/3654992',
-        doi: 'https://dl.acm.org/doi/abs/10.1145/3654992',
+        paper: 'https://dl.acm.org/doi/pdf/10.1145/3654992',
+        doi: 'https://doi.org/10.1145/3654992',
       },
     },
       {
@@ -81,8 +81,8 @@ const Publications = () => {
       tags: ['Explainability', 'GNN', 'Security'],
       thumbnail: 'gnn-vuln.png',
       links: {
-        paper: 'https://dl.acm.org/doi/abs/10.1145/3650212.3652136',
-        doi: 'https://dl.acm.org/doi/abs/10.1145/3650212.3652136',
+        paper: 'https://dl.acm.org/doi/pdf/10.1145/3650212.3652136',
+        doi: 'https://doi.org/10.1145/3650212.3652136',
       },
     },
   ]
@@ -93,7 +93,7 @@ const Publications = () => {
       const isYangWu = author === 'Yang Wu'
       return (
         <span key={index}>
-          <span className={isYangWu ? 'font-bold text-gray-900' : 'text-gray-600'}>
+          <span className={isYangWu ? 'font-semibold text-gray-900' : 'text-gray-700'}>
             {author}
           </span>
           {index < authors.length - 1 && ', '}
@@ -106,7 +106,7 @@ const Publications = () => {
     <div>
       {/* Section header */}
       <div className="mb-4">
-        <h2 className="text-2xl font-serif font-bold mb-3 text-gray-900">Publications</h2>
+        <h2 className="text-2xl font-semibold tracking-[-0.5px] mb-6 text-gray-900">Publications</h2>
       </div>
 
         {/* Publications list */}
@@ -136,82 +136,42 @@ const Publications = () => {
 
               {/* Content */}
               <div className="flex-1 min-w-0">
-                {/* Title */}
-                <h3 className="text-lg font-semibold text-gray-900 mb-2 leading-tight">
+                <h3 className="text-base font-semibold text-gray-900 mb-1 leading-normal">
                   {pub.links.blog ? (
                     <a href={pub.links.blog} className="hover:text-blue-700 transition-colors">{pub.title}</a>
                   ) : pub.title}
                 </h3>
-
-                {/* Authors */}
-                <p className="text-sm text-gray-600 mb-2">
+                <p className="text-sm text-gray-700 mb-0.5 leading-relaxed">
                   {renderAuthors(pub.authors)}
                 </p>
-
-                {/* Venue and Links */}
-                <div className="flex flex-wrap items-center gap-3 text-sm">
-                  <span className="font-semibold text-gray-900">{pub.venue}</span>
+                <p className="text-sm font-normal text-gray-500 leading-relaxed">
+                  {pub.venue.replace(/ \([^()]+\)$/, '')}
+                </p>
+                <div className="flex flex-wrap items-center gap-x-[7px] gap-y-1 mt-1.5 text-[13px] font-medium">
+                  <span className="text-xs font-medium text-gray-500">
+                    {pub.venue.match(/\(([^()]+)\)$/)?.[1] || pub.year}
+                  </span>
                   {pub.award && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">
-                      <Award size={12} />
+                    <span className="inline-flex items-center gap-[5px] rounded bg-amber-100 px-[7px] py-0.5 text-[11px] font-semibold text-amber-700">
+                      <Trophy size={13} strokeWidth={1.8} aria-hidden="true" />
                       {pub.award}
                     </span>
                   )}
-                  {pub.links.blog && (
-                    <a
-                      href={pub.links.blog}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-800"
-                    >
-                      {/* a little pen doodle drawing a squiggle */}
-                      <svg width="16" height="14" viewBox="0 0 20 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M2 13.5c2.2-1.6 3.6-.2 5.2-1.4s1.9-2.6 3.9-2.2" />
-                        <path d="M11.4 9.6l5.2-6.4 1.9 1.6-5.2 6.4-2.6.9z" />
-                        <path d="M15.5 4.5l1.9 1.6" />
-                      </svg>
-                      Blog
-                    </a>
-                  )}
-                  {pub.links.paper && (
-                    <a
-                      href={pub.links.paper}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-800"
-                    >
-                      Paper
-                    </a>
-                  )}
-                  {pub.links.doi && pub.links.doi !== pub.links.paper && (
-                    <a
-                      href={pub.links.doi}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-800"
-                    >
-                      DOI
-                    </a>
-                  )}
-                  {['slides', 'talk'].map((type) => pub.links[type] && (
-                    <a
-                      key={type}
-                      href={pub.links[type]}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-800"
-                    >
-                      {type === 'slides' ? 'Slides' : 'Talk'}
-                    </a>
-                  ))}
-                  {pub.links.system && (
-                    <a
-                      href={pub.links.system}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600 transition-colors hover:bg-gray-200 hover:text-gray-800"
-                    >
-                      Demo
-                    </a>
-                  )}
+                  {Object.entries(pub.links)
+                    .filter(([, url]) => url)
+                    .map(([type, url], index) => (
+                      <span key={type} className="inline-flex items-center gap-[7px]">
+                        {index > 0 && <span className="text-gray-400" aria-hidden="true">·</span>}
+                        <a
+                          href={url}
+                          target={url.startsWith('#') ? undefined : '_blank'}
+                          rel={url.startsWith('#') ? undefined : 'noopener noreferrer'}
+                          className="text-blue-600 hover:text-blue-700 hover:underline"
+                        >
+                          [{({ paper: 'Paper', doi: 'DOI', blog: 'Blog', slides: 'Slides', talk: 'Video', system: 'Demo' })[type] || type}]
+                        </a>
+                      </span>
+                    ))}
                 </div>
               </div>
             </div>
