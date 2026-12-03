@@ -12,7 +12,7 @@ const Navigation = ({ activeSection, currentPage = 'home' }) => {
     : [
       { id: 'home', label: 'Home' },
       { id: 'publications', label: 'Publications' },
-      { id: 'supervision', label: 'Supervision' },
+      { id: 'supervision', label: 'Teaching & Mentoring' },
     ]
 
   const allNavItems = [
