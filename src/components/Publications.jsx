@@ -106,7 +106,7 @@ const Publications = () => {
     <div>
       {/* Section header */}
       <div className="mb-4">
-        <h2 className="text-2xl font-semibold tracking-[-0.5px] mb-6 text-gray-900">Publications</h2>
+        <h2 className="text-2xl font-serif font-bold mb-3 text-gray-900">Publications</h2>
       </div>
 
         {/* Publications list */}
